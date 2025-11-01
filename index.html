@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Laksh's Mock Analyser</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 id="greeting">YO whats good Laksh, Gave another mock eh?</h1>
+      <p class="subtitle">Track mocks for IPMAT Indore Rohtak and JIPMAT Save analyze and compare your performance</p>
+    </header>
+
+    <main>
+      <section class="input-card">
+        <div class="row">
+          <label for="examSelect">Select exam</label>
+          <select id="examSelect"></select>
+          <label for="mockDate">Date</label>
+          <input id="mockDate" type="date" />
+        </div>
+
+        <div id="sectionsContainer"></div>
+
+        <textarea id="notes" placeholder="notes about this mock like time management errors question types action items"></textarea>
+
+        <div class="actions">
+          <button id="saveMockBtn">Save mock</button>
+          <button id="exportCSVBtn">Export CSV</button>
+          <button id="resetBtn">Reset inputs</button>
+        </div>
+      </section>
+
+      <section class="quick-stats">
+        <h2>Quick analysis</h2>
+        <div id="statsContent">
+          <div>Mocks saved <span id="mocksCount">0</span></div>
+          <div>Average total for current exam <span id="avgTotal">N A</span></div>
+          <div>Best total for current exam <span id="bestTotal">N A</span></div>
+          <div class="avg-sections" id="avgSections"></div>
+        </div>
+      </section>
+
+      <section class="saved-mocks">
+        <h2>Saved mocks</h2>
+        <div id="mocksList"></div>
+      </section>
+
+      <section class="charts">
+        <div class="chart-card">
+          <h3>Trend for selected exam</h3>
+          <canvas id="trendChart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Compare two mocks</h3>
+          <div class="row">
+            <select id="compareA"><option value="">Select first mock</option></select>
+            <select id="compareB"><option value="">Select second mock</option></select>
+          </div>
+          <canvas id="compareChart"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <footer>Built for focused mock tracking and quick insights. To deploy upload this folder to Vercel or GitHub and connect it to Vercel</footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
